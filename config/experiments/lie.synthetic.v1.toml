@@ -1,0 +1,11 @@
+schema_version = 1
+
+[experiment]
+id = "LIE-001"
+revision = "1.0.0"
+stage = "synthetic"
+title = "Constructed-session level interaction descriptions"
+instrument = "NQ"
+coordinate_system = "raw_unadjusted_exact_contract"
+families = ["previous_rth_high", "previous_rth_low", "overnight_high", "overnight_low"]
+evidence = "constructed_sessions_only"
