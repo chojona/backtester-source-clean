@@ -1870,6 +1870,18 @@ tbody tr:hover {
 .auction-provenance summary { cursor: pointer; }
 .auction-provenance dd { overflow-wrap: anywhere; }
 .auction-tools [role="alert"] { color: #f3b2a8; }
+.level-tools {
+  position: absolute; z-index: 12; top: 8px; right: 8px; width: min(320px, calc(100% - 28px));
+  max-height: calc(100% - 18px); overflow: auto; overscroll-behavior: contain;
+  padding: 12px; border: 1px solid #334963; border-radius: 8px; background: #101c2bf5;
+  color: #d8e4f4; box-shadow: 0 8px 28px #0008; font-size: 11px;
+}
+.level-tools header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.level-tools button { color: #b9cce5; background: #132236; border: 1px solid #324862; border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+.level-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.level-list li { display: grid; gap: 2px; padding-top: 6px; border-top: 1px solid #2b3c50; }
+.level-list b { font-size: 12px; }
+.level-tools [role="alert"] { color: #f3b2a8; }
 
 /* Chart workspace palette and shared command bar. */
 .chart-panel {

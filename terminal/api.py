@@ -11,6 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from .amt.api import router as amt_router
 from .chart_window import chart_window, series_identity
 from .data import DataError
+from .levels import describe_levels
 from .stores import CONTRACT_PATTERN, chart_store, continuous_store, store
 
 app = FastAPI(title='NQ Quant Research Terminal', version='0.3.0')
@@ -94,6 +95,11 @@ def historical_chart_window(
         return page
     except (OSError, IOException, DataError) as exc:
         raise HTTPException(503, 'Chart artifacts changed after verification; restart with an intact release') from exc
+
+
+@app.get('/api/levels')
+def levels(snapshot=Depends(session_snapshot)):
+    return describe_levels(snapshot)
 
 
 @app.get('/api/statistics')

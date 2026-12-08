@@ -24,6 +24,7 @@ import { useChartHistory } from "@/lib/useChartHistory";
 import type { SeriesIdentity } from "@/lib/chartWindow";
 import ContinuousQuality from "./ContinuousQuality";
 import AuctionTools from "./AuctionTools";
+import LevelsPanel from "./LevelsPanel";
 import { defaultIndicators, Indicators, readLocal, writeLocal } from "@/lib/workspace";
 
 function atOrBefore(bars: Bar[], time: number) {
@@ -570,6 +571,7 @@ export default function MarketChart({
           {apis && <>
             <AuctionTools chart={apis.chart} series={apis.series} selected={baseData} data={data}
               identity={chartSeries} replay={replay} target={auctionTools.current} />
+            <LevelsPanel snapshot={baseData} replay={replay} target={auctionTools.current} />
             <ResearchOverlay chart={apis.chart} series={apis.series} data={data} replay={replay} datasetHash={datasetHash} />
             {rollsVisible && <ContinuousOverlay chart={apis.chart} series={apis.series} data={data} host={host.current} />}
             <Drawings
